@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+  - apps/*
+# get-windows fetches its Windows binary as it installs (the Mac one ships in the package). uiohook-napi ships
+# prebuilt binaries for Mac and Windows, so its build script, which would compile from source, is not run.
+onlyBuiltDependencies:
+  - get-windows
+ignoredBuiltDependencies:
+  - uiohook-napi

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The window is exactly the note, and everything around it is see-through. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  overflow: hidden;
+}
+
+/*
+ * The window is cut to the panel: a shadow drawn by the page outside the panel would be cut off at the window's edge
+ * and show as a box around the corners. The system draws the window's shadow; the page keeps only the panel's
+ * inner hairlines.
+ */
+:root {
+  --st-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}

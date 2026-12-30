@@ -1,0 +1,22 @@
+This app uses libuiohook, a library that sees keys and mouse buttons, in its
+keyboard hook, which sees the sign key. libuiohook is built into the hook's own
+file by the uiohook-napi package, which is under the MIT license.
+
+libuiohook's copyright notice, as its source has it:
+
+Copyright (C) 2006-2023 Alexander Barker.  All Rights Reserved.
+
+libuiohook is free software: you can redistribute it and/or modify it under the
+terms of the GNU Lesser General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+The GNU Lesser General Public License, version 3, is in LGPL-3.0.txt, beside this
+file. It adds to the GNU General Public License, version 3, which is in
+GPL-3.0.txt, beside this file.
+
+libuiohook's source code, with its copyright notice:
+  https://github.com/kwhat/libuiohook
+The copy built into this app's keyboard hook comes with uiohook-napi's source:
+  https://github.com/SnosMe/uiohook-napi (its libuiohook folder)

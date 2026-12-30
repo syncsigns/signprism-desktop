@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The window is exactly the panel, and everything around it is see-through. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  overflow: hidden;
+}
+
+/*
+ * The words' scrollbar, the app's own on every system: thin and light on the dark panel, clear of its round top
+ * corner, and its room kept whether it shows or not (the words' padding gives that room). Windows' classic one is
+ * 15 px wide, white, and takes room only while it shows: the words would re-wrap, their height change, and the
+ * window be sized again, round and round.
+ */
+[data-fr-body] {
+  scrollbar-gutter: stable;
+}
+
+[data-fr-body]::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-fr-body]::-webkit-scrollbar-track {
+  background: transparent;
+  margin-top: 24px;
+}
+
+[data-fr-body]::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/*
+ * The window is cut to the panel: a shadow drawn by the page outside the panel would be cut off at the window's edge
+ * and show as a box around the corners. The system draws the window's shadow; the page keeps only the panel's
+ * inner hairlines.
+ */
+:root {
+  --st-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* The drawing of the Accessibility setting: a settings window, the app's row, its switch. */
+.st-fr-drawing {
+  width: 13.5rem;
+  flex-shrink: 0;
+}
+
+.st-fr-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.st-fr-line {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.st-fr-line-on {
+  background: rgba(77, 95, 228, 0.9);
+}
+
+.st-fr-row {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.st-fr-num {
+  border-radius: 9999px;
+  background: rgba(77, 95, 228, 0.9);
+}
+
+/* The switch: off, then on, over and over, as a hand would turn it; on and still once it is on, or with less motion. */
+.st-fr-switch {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+  animation: st-fr-track 3.2s var(--st-ease) infinite;
+}
+
+.st-fr-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  animation: st-fr-knob 3.2s var(--st-ease) infinite;
+}
+
+.st-fr-drawing[data-on] .st-fr-switch {
+  animation: none;
+  background: #34c759;
+}
+
+.st-fr-drawing[data-on] .st-fr-knob {
+  animation: none;
+  transform: translateX(12px);
+}
+
+@keyframes st-fr-track {
+  0%, 35% { background: rgba(255, 255, 255, 0.22); }
+  50%, 90% { background: #34c759; }
+  100% { background: rgba(255, 255, 255, 0.22); }
+}
+
+@keyframes st-fr-knob {
+  0%, 35% { transform: translateX(0); }
+  50%, 90% { transform: translateX(12px); }
+  100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-fr-switch {
+    animation: none;
+    background: #34c759;
+  }
+  .st-fr-knob {
+    animation: none;
+    transform: translateX(12px);
+  }
+}
+
+/* The question's choices: a radio group of cards. The chosen card has a ring and a tick, so it is never color alone. */
+.st-fr-choice {
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}
+
+.st-fr-choice:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.st-fr-choice[aria-checked="true"] {
+  background: rgba(77, 95, 228, 0.28);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.st-fr-choice:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.st-fr-radio {
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.st-fr-choice[aria-checked="true"] .st-fr-radio {
+  background: #4d5fe4;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+@media (forced-colors: active) {
+  .st-fr-choice {
+    border: 1px solid CanvasText;
+  }
+  .st-fr-choice[aria-checked="true"] {
+    border: 3px solid Highlight;
+  }
+  .st-fr-radio {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* The step's heading takes the focus when a step opens; it is not a control, and shows no ring, after a mouse press
+   too. Controls keep theirs. */
+[data-fr-body] h1[tabindex="-1"]:focus,
+[data-fr-body] h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}

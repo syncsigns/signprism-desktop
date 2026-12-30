@@ -1,0 +1,21 @@
+{
+  "caption_file": null,
+  "completed_at": 1800000004,
+  "confidence": 0.62,
+  "created_at": 1800000000,
+  "error": null,
+  "id": "slrtx_test_completed",
+  "language": "en",
+  "metadata": null,
+  "model": "iris.5.glance",
+  "object": "sign.translation",
+  "segments": [
+    { "id": "seg_1", "start": 0.4, "end": 4.1, "text": "I can meet on Friday." },
+    { "id": "seg_2", "start": 4.2, "end": 9.1, "text": "Please send the forms before then." }
+  ],
+  "sign_language": "ase",
+  "started_at": 1800000001,
+  "status": "completed",
+  "text": "I can meet on Friday. Please send the forms before then.",
+  "usage": { "input_seconds": 9.6 }
+}

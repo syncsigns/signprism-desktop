@@ -1,0 +1,41 @@
+{
+  "name": "@signtype/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SignPrism for Mac and Windows",
+  "author": "SyncSigns",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "dist:mac": "pnpm build && tsx scripts/dist.mts mac",
+    "dist:win": "pnpm build && tsx scripts/dist.mts win",
+    "smoke": "tsx scripts/smoke.mts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "pnpm build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@signtype/core": "workspace:*",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "~45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "get-windows": "10.0.0",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "uiohook-napi": "1.5.5"
+  }
+}

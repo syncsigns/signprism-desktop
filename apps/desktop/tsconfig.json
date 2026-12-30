@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": [
+      "node",
+      "electron-vite/node"
+    ]
+  },
+  "include": [
+    "src",
+    "build",
+    "scripts",
+    "e2e",
+    "*.ts",
+    "*.mts"
+  ]
+}

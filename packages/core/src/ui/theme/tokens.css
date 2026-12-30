@@ -1,0 +1,652 @@
+/*
+ * The panels' look: every color, fill, shadow and motion the components use. Components carry only layout classes
+ * and these names. Plain CSS, so any page can load it before its own styles.
+ *
+ * One fill, navy, the same for every context: solid on the check panel, the note, the notice and
+ * errors; glass on the camera panel, where the system offers it. The context's color is an accent only, from
+ * lookVars() as --ctx-* properties: the chip and its tile, the main button, the camera panel's glow and the camera's
+ * lit edge, and the selected context's card.
+ */
+
+@font-face {
+  font-family: "SignPrism Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../../assets/inter/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "SignPrism Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../../assets/inter/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --st-font: "SignPrism Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* SyncSigns' dark navy, from a lighter navy to a darker one. */
+  --st-base-fill: linear-gradient(160deg, #1A2348 0%, #0C1126 55%, #080C16 100%);
+  /* The same navy at .90, for the camera panel's glass. */
+  --st-base-glass: linear-gradient(160deg, rgba(26, 35, 72, 0.9) 0%, rgba(12, 17, 38, 0.9) 55%, rgba(8, 12, 22, 0.9) 100%);
+  /* The camera before its first picture: the navy's darkest stop. */
+  --st-camera: #080C16;
+  /* The app's own color: SyncSigns' indigo. */
+  --st-app: #4D5FE4;
+  --st-app-deep: #3E4CB6;
+  --st-app-glow: rgba(77, 95, 228, 0.8);
+  --st-doubt: #F6C344;
+  --st-doubt-wash: rgba(246, 195, 68, 0.16);
+  /* Done, in every context: the green that was a context color until 2026-12-18, at the shade white reads on. */
+  --st-done: #0E890F;
+  --st-page: #DDE3F0;
+  --st-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 60px -15px rgba(8, 11, 22, 0.55), 0 8px 20px rgba(8, 11, 22, 0.22);
+  --st-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --st-rise: 320ms;
+  --st-fade: 200ms;
+  --st-press: 150ms;
+  --st-tick: 350ms;
+  --st-breathe: 3200ms;
+}
+
+.st-root {
+  font-family: var(--st-font);
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.st-root :focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* A panel's title takes the focus when the panel opens, so a screen reader starts there; it is not a control, and
+   shows no ring. Controls keep theirs. */
+.st-root h2[tabindex="-1"]:focus,
+.st-root h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- panels */
+
+/* The font is set on the panel too, so a page's own font never reaches it. */
+.st-panel {
+  font-family: var(--st-font);
+  border-radius: 24px;
+  border: 1px solid transparent;
+  box-shadow: var(--st-panel-shadow);
+  color: #FFFFFF;
+  /* The app's mark (AppMark.tsx) on a panel: a white hand, as the panel's text is. Elsewhere its hand is navy. */
+  --sp-hand: #FFFFFF;
+}
+
+.st-base {
+  background: var(--st-base-fill);
+}
+
+/* Glass: the context's glow rising from the foot, the navy at .90, over what is behind the panel, blurred. */
+.st-glass {
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 112%, var(--ctx-glow), transparent 72%),
+    var(--st-base-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+}
+
+/* The solid fallback: the navy at full opacity, no blur; the glow kept. */
+.st-glass[data-glass="off"] {
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 112%, var(--ctx-glow), transparent 72%),
+    var(--st-base-fill);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .st-glass {
+    background:
+      radial-gradient(ellipse 46% 34% at 50% 112%, var(--ctx-glow), transparent 72%),
+      var(--st-base-fill);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------- wells: small text never sits on the fill itself */
+
+.st-well {
+  border-radius: 16px;
+  background: rgba(8, 11, 22, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.st-glass .st-well {
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.st-pill {
+  border-radius: 999px;
+  background: rgba(8, 11, 22, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.st-glass .st-pill {
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: none;
+}
+
+/* Over the person's image, which may be anything. */
+.st-scrim {
+  border-radius: 999px;
+  background: rgba(8, 11, 22, 0.62);
+}
+
+.st-kbd {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.st-main .st-kbd {
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.st-button {
+  border: 1px solid transparent;
+  transition: background-color var(--st-press) ease, box-shadow var(--st-press) ease, transform var(--st-press) ease;
+}
+
+.st-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.st-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.st-secondary {
+  background: rgba(8, 11, 22, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.st-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-glass .st-secondary {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.st-glass .st-secondary:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.st-quiet {
+  background: transparent;
+}
+
+.st-quiet:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* The main button: the context's color, with a light ring and a glow of the color. */
+.st-main {
+  background: linear-gradient(180deg, var(--ctx-button-from), var(--ctx-button-to));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 0 30px var(--ctx-button-glow);
+}
+
+.st-main:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 36px var(--ctx-button-glow);
+}
+
+/* The main button in the app's own color, before a context applies (the notice, the first panel). */
+.st-app {
+  --ctx-button-from: var(--st-app);
+  --ctx-button-to: var(--st-app-deep);
+  --ctx-button-glow: var(--st-app-glow);
+}
+
+/* ---------------------------------------------------------------- the context */
+
+.st-tile {
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--ctx-tile-from), var(--ctx-tile-to));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.st-chip {
+  border-radius: 999px;
+  background: var(--ctx-tint);
+  box-shadow: inset 0 0 0 1px var(--ctx-tint-edge);
+}
+
+.st-card {
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 3px 0 0 var(--ctx-bar);
+}
+
+.st-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-card[aria-checked="true"] {
+  background: linear-gradient(90deg, var(--ctx-card-from), var(--ctx-card-to));
+  box-shadow: inset 0 0 0 1.5px var(--ctx-card-edge), 0 0 26px -6px var(--ctx-card-glow);
+}
+
+/* An on and off switch, drawn inside a button with role="switch": settings, and the spoken version on the check panel. */
+.st-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background-color var(--st-press) ease;
+}
+
+.st-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform var(--st-press) ease;
+}
+
+[aria-checked="true"] > .st-switch {
+  background: var(--st-app);
+}
+
+[aria-checked="true"] > .st-switch::after {
+  transform: translateX(16px);
+}
+
+/* The camera panel's row of destinations: one choice, filled. */
+.st-segment {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.st-segment:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-segment[aria-checked="true"] {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+/* The language picker: its search box, and its options; the one the arrows are on is outlined. */
+.st-field {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 11, 22, 0.55);
+  color: #fff;
+}
+
+/* The search box's own clear button: Escape and the delete key do the same, and the system's is hard to see here. */
+.st-field::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* A box that opens over the panel (the camera panel's language list): solid, so the picture under it does not show. */
+.st-pop {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0e1430;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+.st-field::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.st-field:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.st-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-option[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.st-option[data-active] {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ---------------------------------------------------------------- the camera */
+
+.st-camera {
+  border-radius: 18px;
+  background: var(--st-camera);
+  box-shadow: 0 0 0 1.5px var(--ctx-edge), 0 0 0 6px var(--ctx-halo), 0 0 26px var(--ctx-haze);
+  animation: st-breathe var(--st-breathe) ease-in-out infinite;
+}
+
+/* As in a mirror, on the panel only: the recording and the clip are never mirrored. */
+.st-mirror {
+  transform: scaleX(-1);
+}
+
+.st-dot {
+  border-radius: 999px;
+  background: #FFFFFF;
+  animation: st-soft calc(var(--st-breathe) / 2) ease-in-out infinite;
+}
+
+.st-dot-off {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.78);
+}
+
+.st-bar {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.st-bar-fill {
+  border-radius: 999px;
+  background: #FFFFFF;
+  transform-origin: left center;
+}
+
+/* The camera is off: the take is done and its English is being finished. Its edge rests. */
+.st-camera[data-off] {
+  animation: none;
+}
+
+/* Its last picture stays, dimmed: the dim is the rule itself, so with reduced motion it is dim at once. */
+.st-still {
+  visibility: hidden;
+}
+
+.st-still[data-held] {
+  visibility: visible;
+  filter: brightness(0.45);
+  animation: st-dim var(--st-fade) ease-out;
+}
+
+@keyframes st-dim {
+  from {
+    filter: brightness(1);
+  }
+}
+
+/* ---------------------------------------------------------------- English while you sign */
+
+/* A little darker than the other wells: forming words at .78 keep 4.5:1 over every color, on glass over white. */
+.st-glass .st-live {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/*
+ * Grow with the live text from one line to three, keeping the newest line at the bottom.
+ */
+.st-live-lines {
+  min-height: 1.4em;
+  max-height: calc(3 * 1.4em);
+}
+/* A short window keeps the newest two lines, so the camera and Done keep their room. */
+@media (max-height: 700px) {
+  .st-live-lines {
+    max-height: calc(2 * 1.4em);
+  }
+}
+
+.st-live-word {
+  color: #FFFFFF;
+}
+
+/* Still forming: a little dimmer, settling to full white as it stops changing. */
+.st-live-word[data-forming] {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.st-live-motion {
+  transition: color var(--st-fade) ease;
+}
+
+.st-live-in {
+  animation: st-live-in var(--st-fade) ease both;
+}
+
+.st-live-out {
+  animation: st-live-out var(--st-fade) ease both;
+}
+
+@keyframes st-live-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes st-live-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* More contrast: every word at full white on a darker well; the label still says what is forming. */
+@media (prefers-contrast: more) {
+  .st-live-word[data-forming] {
+    color: #FFFFFF;
+  }
+
+  .st-glass .st-live {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------------------------------------------------------------- the English */
+
+/* Never color alone: a dotted underline, and a written note beside it. */
+.st-doubt {
+  border-radius: 4px 4px 0 0;
+  padding: 0 2px;
+  color: var(--st-doubt);
+  background: var(--st-doubt-wash);
+  border-bottom: 2px dotted var(--st-doubt);
+}
+
+.st-done-mark circle {
+  fill: var(--st-done);
+}
+
+/* English left on the clipboard: nothing was typed, so a neutral mark, not the done color. */
+.st-clipboard-mark circle {
+  fill: rgba(255, 255, 255, 0.16);
+}
+
+.st-clipboard-mark path {
+  color: #FFFFFF;
+}
+
+.st-done-mark path {
+  stroke-dasharray: 24;
+  animation: st-draw var(--st-tick) 120ms ease-out both;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+.st-rise {
+  animation: st-rise var(--st-rise) var(--st-ease) both;
+}
+
+.st-fade {
+  animation: st-fade var(--st-fade) ease both;
+}
+
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes st-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes st-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes st-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1.5px var(--ctx-edge), 0 0 0 6px var(--ctx-halo), 0 0 26px var(--ctx-haze);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px var(--ctx-edge-lit), 0 0 0 12px var(--ctx-halo-lit), 0 0 40px var(--ctx-haze-lit);
+  }
+}
+
+@keyframes st-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-root,
+  .st-root *,
+  .st-root *::before,
+  .st-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- forced colors: edges the system can draw */
+
+@media (forced-colors: active) {
+  /* The mark's hand in the system's text color: the panel's own fill is gone, and white would not show. */
+  .st-panel {
+    --sp-hand: CanvasText;
+  }
+
+  .st-panel,
+  .st-well,
+  .st-card,
+  .st-chip,
+  .st-pill {
+    border: 1px solid CanvasText;
+  }
+
+  .st-button {
+    border-color: ButtonText;
+  }
+
+  .st-card[aria-checked="true"],
+  .st-segment[aria-checked="true"] {
+    border: 3px solid Highlight;
+  }
+
+  .st-pop {
+    border-color: CanvasText;
+  }
+
+  .st-option[aria-selected="true"],
+  .st-option[data-active] {
+    outline: 2px solid Highlight;
+  }
+
+  .st-doubt {
+    border-bottom-color: CanvasText;
+  }
+
+  .st-bar-fill,
+  .st-dot {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  /* Icons are drawn in white, which the system colors do not reach: draw them in the text color instead. */
+  .st-root svg[fill="#FFFFFF"] {
+    fill: CanvasText;
+  }
+
+  .st-root svg[stroke="#FFFFFF"] {
+    stroke: CanvasText;
+  }
+
+  .st-root button svg[fill="#FFFFFF"] {
+    fill: ButtonText;
+  }
+
+  .st-root button svg[stroke="#FFFFFF"] {
+    stroke: ButtonText;
+  }
+}
+
+/* Adding a sign: each word that came back, a button to choose it or not. A chosen word is filled and has a check mark,
+   so it is never told by color alone. */
+.st-word {
+  background: rgba(8, 11, 22, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.st-word:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.st-word[aria-pressed="true"] {
+  background: var(--st-app);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+}
+
+@media (forced-colors: active) {
+  .st-word {
+    border: 1px solid ButtonText;
+  }
+
+  .st-word[aria-pressed="true"] {
+    border: 3px solid Highlight;
+  }
+}

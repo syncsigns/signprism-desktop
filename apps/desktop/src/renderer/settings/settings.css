@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The window is solid navy, the same fill as the check panel; the system draws its title bar and shadow. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--st-base-fill);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* A section's title takes the focus when the window is asked for at that section; it is not a control, and shows no
+   ring. Controls keep theirs. */
+.st-root h1[tabindex="-1"]:focus,
+.st-root h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* The sections' list: the one in view filled with the app's blue. */
+.st-set-nav {
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.84);
+  transition: background-color var(--st-press) ease;
+}
+
+.st-set-nav:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.st-set-nav[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(77, 95, 228, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(142, 155, 255, 0.4);
+}
+
+.st-set-rule {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* A context's card in the editor: the card of the check panel's list, selected the same way. */
+.st-card[data-selected] {
+  background: linear-gradient(90deg, var(--ctx-card-from), var(--ctx-card-to));
+  box-shadow: inset 0 0 0 1.5px var(--ctx-card-edge), 0 0 26px -6px var(--ctx-card-glow);
+}
+
+.st-set-add {
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 11px;
+}
+
+.st-set-add:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Fields: a well, with the app's blue ring while typing. */
+.st-set-field {
+  border-radius: 10px;
+  background: rgba(8, 11, 22, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.st-set-field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.st-root .st-set-field:focus-visible,
+.st-set-field:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(142, 155, 255, 0.9), 0 0 0 3px rgba(77, 95, 228, 0.35);
+}
+
+select.st-set-field option {
+  background: #0c1126;
+  color: #fff;
+}
+
+/* The on and off switch. */
+.st-set-badge {
+  border-radius: 999px;
+  background: rgba(14, 137, 15, 0.9);
+}
+
+.st-set-key {
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Waiting for the new key: one slow breath on the key's place, stopped under reduced motion. */
+.st-set-listening {
+  box-shadow: inset 0 0 0 1.5px rgba(142, 155, 255, 0.9), 0 0 0 4px rgba(77, 95, 228, 0.25);
+  animation: st-set-breathe var(--st-breathe) var(--st-ease) infinite;
+}
+
+@keyframes st-set-breathe {
+  0%, 100% { box-shadow: inset 0 0 0 1.5px rgba(142, 155, 255, 0.9), 0 0 0 4px rgba(77, 95, 228, 0.18); }
+  50% { box-shadow: inset 0 0 0 1.5px rgba(142, 155, 255, 1), 0 0 0 7px rgba(77, 95, 228, 0.32); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-set-listening {
+    animation: none;
+  }
+}

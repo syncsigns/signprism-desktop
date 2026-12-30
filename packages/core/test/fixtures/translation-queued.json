@@ -1,0 +1,18 @@
+{
+  "caption_file": null,
+  "completed_at": null,
+  "confidence": null,
+  "created_at": 1800000000,
+  "error": null,
+  "id": "slrtx_test_completed",
+  "language": "en",
+  "metadata": null,
+  "model": "iris.5.glance",
+  "object": "sign.translation",
+  "segments": [],
+  "sign_language": "ase",
+  "started_at": null,
+  "status": "queued",
+  "text": null,
+  "usage": null
+}

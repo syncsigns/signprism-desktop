@@ -1,0 +1,7 @@
+# A checkout has the same bytes on every system: text files as LF, even where git would write CRLF (core.autocrlf on
+# Windows). Nothing here needs CRLF: no .bat or .cmd files, and PowerShell and C# read LF.
+* text=auto eol=lf
+
+# Files from other projects, kept exactly as they came: git never changes them. The tests compare MediaPipe's with the
+# pinned package's own, byte for byte.
+packages/core/assets/** -text

@@ -1,0 +1,23 @@
+{
+  "caption_file": null,
+  "completed_at": 1800000002,
+  "confidence": null,
+  "created_at": 1800000000,
+  "error": {
+    "type": "invalid_request_error",
+    "code": "unsupported_media",
+    "message": "The input is not media this endpoint accepts.",
+    "param": null
+  },
+  "id": "slrtx_test_failed",
+  "language": "en",
+  "metadata": null,
+  "model": "iris.5.glance",
+  "object": "sign.translation",
+  "segments": [],
+  "sign_language": "ase",
+  "started_at": 1800000001,
+  "status": "failed",
+  "text": null,
+  "usage": null
+}
