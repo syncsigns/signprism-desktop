@@ -176,6 +176,22 @@ describe("scanReadme: planted lines are caught", () => {
     expect(rules("## The sign key\n\nAnthropic\n")).toEqual(["model-provider"]);
   });
 
+  test("the introduction can describe ASL dictation while the signer still signs", () => {
+    const intro = "# SignPrism\n\n**ASL dictation for macOS and Windows.**";
+    expect(rules(intro)).toEqual([]);
+    expect(rules(`${intro} Dictate a message.`)).toEqual(["banned"]);
+    expect(rules(`${intro}\n\n## Building\nASL dictation`)).toEqual(["banned"]);
+    expect(rules("# SignPrism\nVoice dictation")).toEqual(["banned", "voice"]);
+  });
+
+  test("the voice picker section can describe voices until the next main section", () => {
+    const picker = "## Choose a voice for your message\n\nAvailable voices\n### Options\nChange voice";
+    expect(rules(picker)).toEqual([]);
+    expect(rules(`${picker}\nListen to the sample.`)).toEqual(["banned"]);
+    expect(rules(`${picker}\n## Building\nA voice.`)).toEqual(["voice"]);
+    expect(rules(`${picker}\n# Another guide\nA voice.`)).toEqual(["voice"]);
+  });
+
   test("'voice', vendor names and a wrongly written company name are caught", () => {
     expect(rules("Give a voice.\n")).toEqual(["voice"]);
     expect(rules("## Your own keys\n\nA voice.\n")).toEqual(["voice"]);

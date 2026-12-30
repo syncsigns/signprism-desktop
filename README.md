@@ -15,7 +15,7 @@ With text processing enabled, SignPrism uses the active app to choose a writing 
 | Where you're typing | Style | Example |
 | --- | --- | --- |
 | Mail or Outlook | **Email** | Could you please summarize the notes from Friday’s meeting? |
-| ChatGPT or Claude | **Prompt** | Summarize the notes from Friday’s meeting. |
+| ChatGPT or Copilot | **Prompt** | Summarize the notes from Friday’s meeting. |
 | Messages or Slack | **Message** | Can you sum up Friday’s meeting notes? |
 
 In **Settings → Contexts**, group your apps and choose a style, language, and review preference for each group. Choose **Exact** to keep the original English wording.
@@ -44,7 +44,7 @@ This repository contains the **desktop app and shared TypeScript library** under
 | --- | --- |
 | Build, run tests, or try a sample translation | Source code, Node.js, and pnpm. The demo also uses your camera. |
 | Translate ASL, type at the cursor, and prepare drafts | Your own Sign-Speak secret key or an active invitation |
-| Adapt the writing style, apply learned corrections, or translate the English into another language | An Anthropic key or an invitation that covers text processing |
+| Adapt the writing style, apply learned corrections, or translate the English into another language | A [model key](#your-own-keys) or an invitation that covers text processing |
 | Share a hosted message page, add a spoken version, or request voicemail delivery | A SignPrism invitation with the relevant feature enabled |
 
 SyncSigns operates the browser app, invitations, message hosting, and delivery services separately. The source includes the desktop client for those services. It includes no server deployment, provider credentials, service credits, or entitlement to hosted access.

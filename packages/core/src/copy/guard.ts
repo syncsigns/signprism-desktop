@@ -218,21 +218,27 @@ export function scan(tree: unknown): Finding[] {
  * readme where the model provider may be named. A heading that only mentions a key ("The sign key") is not it.
  */
 const OWN_KEYS_HEADING = /^#{1,2} .*\bown keys\b/i;
+const VOICE_HEADING = /^#{1,2} Choose a voice\b/i;
 const SECTION_HEADING = /^#{1,2} /;
 
 /**
- * Checks a readme (Markdown) line by line, code blocks included: every line is read by someone. Sign-Speak may be
- * named on any line, as the contest needs; the model provider only inside the own-keys section (OWN_KEYS_HEADING, up
- * to the next heading of level 1 or 2); "voice" nowhere; and "take" nowhere, since the signer's recording is a "video
- * clip". The other rules are the UI's. A finding's path is `line <n>`, counted from 1.
+ * Check every line, including code blocks. The introduction names ASL dictation, the voice picker describes
+ * voices, and only the own-keys section names the model provider. Each section includes its subheadings.
+ * Sign-Speak can appear anywhere. A recording is always a video clip. Report line numbers starting at 1.
  */
 export function scanReadme(markdown: string): Finding[] {
   const out: Finding[] = [];
-  let ownKeys = false;
+  let section = "";
   markdown.split(/\r?\n/).forEach((line, i) => {
-    if (SECTION_HEADING.test(line)) ownKeys = OWN_KEYS_HEADING.test(line);
+    if (SECTION_HEADING.test(line)) section = line.trim();
     if (line.trim() === "") return;
-    out.push(...scanText(`line ${i + 1}`, line, { signSpeak: true, modelProvider: ownKeys, voice: false, dictation: false, take: false }));
+    out.push(...scanText(`line ${i + 1}`, line, {
+      signSpeak: true,
+      modelProvider: OWN_KEYS_HEADING.test(section),
+      voice: VOICE_HEADING.test(section),
+      dictation: section === "# SignPrism" && /\bASL dictation\b/i.test(line),
+      take: false,
+    }));
   });
   return out;
 }
