@@ -2,11 +2,39 @@
 
 # SignPrism
 
-**Type in English by signing in American Sign Language (ASL).** Click in a text field, tap a key, sign, and tap again. SignPrism places the English at your cursor on macOS or Windows.
+**ASL dictation for macOS and Windows.** Click in a text field, tap a key, sign in American Sign Language (ASL), and tap again. SignPrism translates your signing into English and types it at your cursor. No microphone required.
 
 You decide when to review the translation. You can also edit a draft, open it in your email app, or prepare a post. SignPrism never presses Enter after typing, sends email, or publishes a post for you.
 
 [Try the demo](#try-the-demo) · [Use your own keys](#your-own-keys) · [Build an installer](#building) · [Contribute](CONTRIBUTING.md)
+
+## Writing for the app you're in
+
+With text processing enabled, SignPrism uses the active app to choose a writing style. Here's how the same signed request might read in three different apps.
+
+| Where you're typing | Style | Example |
+| --- | --- | --- |
+| Mail or Outlook | **Email** | Could you please summarize the notes from Friday’s meeting? |
+| ChatGPT or Claude | **Prompt** | Summarize the notes from Friday’s meeting. |
+| Messages or Slack | **Message** | Can you sum up Friday’s meeting notes? |
+
+In **Settings → Contexts**, group your apps and choose a style, language, and review preference for each group. Choose **Exact** to keep the original English wording.
+
+## Teach SignPrism your own signs
+
+Add a **name sign**, a sign you use at home, or a regional variation in **Settings → Names**. Enter its meaning and choose **Sign it**. Use the sign in three short sentences. After each one, select the words the app used for your sign.
+
+SignPrism can also learn from corrections you make during review. If it misreads a friend's name sign, correct the text and choose **Remember** when prompted. With text processing enabled, SignPrism can suggest or apply that correction next time. You can undo a change or remove what it learned.
+
+## Write in other languages
+
+Keep signing in ASL and choose from [27 language options beyond English](packages/core/src/shape/language.ts), including Spanish, French, Arabic, and Japanese. For example, you can set chat to Spanish and keep email in English. With **Always check**, you can review the original English, the Spanish translation, and a translation back into English before SignPrism types it.
+
+## Choose a voice for your message
+
+If your invitation includes spoken messages, choose **Message link** and turn on **Spoken version**. Pick a voice by its description, such as “Calm and professional” or “Relaxed and friendly.” Available voices are grouped under **Woman**, **Man**, and **Either**. You can change your choice at any time.
+
+An outside speech service reads your approved English aloud in the voice you chose. Share the audio on its own or alongside your signing and text. You can also send it as voicemail if your invitation includes delivery. Message links and spoken versions stay in English.
 
 ## What you can run
 
@@ -16,7 +44,7 @@ This repository contains the **desktop app and shared TypeScript library** under
 | --- | --- |
 | Build, run tests, or try a sample translation | Source code, Node.js, and pnpm. The demo also uses your camera. |
 | Translate ASL, type at the cursor, and prepare drafts | Your own Sign-Speak secret key or an active invitation |
-| Adapt the writing style or translate the English into another language | A model key or an invitation that covers text processing |
+| Adapt the writing style, apply learned corrections, or translate the English into another language | An Anthropic key or an invitation that covers text processing |
 | Share a hosted message page, add a spoken version, or request voicemail delivery | A SignPrism invitation with the relevant feature enabled |
 
 SyncSigns operates the browser app, invitations, message hosting, and delivery services separately. The source includes the desktop client for those services. It includes no server deployment, provider credentials, service credits, or entitlement to hosted access.
@@ -59,7 +87,7 @@ pnpm --filter @signtype/desktop dev
 
 1. Choose **Add my own key** below the invitation box, or open **Settings → Your own keys** from the menu bar or tray.
 2. Paste your **Sign-Speak secret key** (not a publishable key) and choose **Save**. You can now translate without an invitation. The app checks the key the next time you sign.
-3. Optionally add an **Anthropic key** for writing styles and other languages. Without a model key, an active invitation can cover text processing. With neither, you get the English as translated by Sign-Speak.
+3. Optionally add an **Anthropic key** for writing styles, learned corrections, and other languages. Without a model key, an active invitation can cover text processing. With neither, you get the English as translated by Sign-Speak.
 4. If you also have an invitation, choose **Use my own keys** to switch translation to your account.
 
 Enter keys in Settings only. The desktop build requires no `.env` file. The [main process](apps/desktop/src/main/secrets.ts) encrypts saved credentials with Electron’s `safeStorage` and sends each key only to its provider. If encryption is unavailable, the app refuses to save the key.
